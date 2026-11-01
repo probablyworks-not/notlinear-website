@@ -12,7 +12,7 @@ http.createServer(async (req, res) => {
     res.end(await readFile(html));
     return;
   }
-  if (req.method === 'GET' && /^\/assets\/[a-f0-9-]+\.(js|woff2|woff|ttf)$/.test(req.url)) {
+  if (req.method === 'GET' && /^\/assets\/(?:[a-f0-9-]+|download)\.(js|woff2|woff|ttf)$/.test(req.url)) {
     try {
       const bytes = await readFile(new URL('./public' + req.url, import.meta.url));
       const ext = req.url.split('.').pop();

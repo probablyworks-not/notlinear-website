@@ -1,5 +1,6 @@
 import {mkdir, readFile, writeFile, rm} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
+import {addDownloads} from '../lib/download-page.mjs';
 
 const source = await readFile('notlinear-v2-standalone.html', 'utf8');
 const readBundle = name => {
@@ -8,12 +9,13 @@ const readBundle = name => {
   return JSON.parse(match[1]);
 };
 const manifest = readBundle('manifest');
-let html = readBundle('template');
+let html = addDownloads(readBundle('template'), await readFile('download.css', 'utf8'));
 const responsiveStyles = await readFile('responsive.css', 'utf8');
 html = html.replace('</head>', `<style id="responsive-layout">${responsiveStyles}</style>\n</head>`);
 if (/<iframe\b/i.test(html)) throw new Error('Nested pages require explicit extraction');
 await rm('public', {recursive: true, force: true});
 await mkdir('public/assets', {recursive: true});
+await writeFile('public/assets/download.js', await readFile('scripts/download.js'));
 const extensions = {'application/javascript':'js', 'font/woff2':'woff2', 'font/woff':'woff', 'font/ttf':'ttf'};
 for (const [id, entry] of Object.entries(manifest)) {
   if (!/^[a-f0-9-]+$/.test(id) || !extensions[entry.mime]) throw new Error('Unsupported bundle asset');

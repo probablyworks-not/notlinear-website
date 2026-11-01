@@ -1,0 +1,11 @@
+.close .download-status{font-family:var(--mono);font-size:12px;max-width:680px}
+.close .download-meta{font-size:12px;margin-top:12px}
+.download-help{max-width:720px;text-align:left;margin:32px auto 0;border:1px solid var(--rule);border-radius:10px;padding:18px 22px;background:var(--surface)}
+.download-help summary{cursor:pointer;font-weight:500;color:var(--text)}
+.download-help summary:focus-visible{outline:2px solid var(--text-2);outline-offset:5px}
+.download-help ol{padding-left:22px;margin:20px 0 0;color:var(--text-2);font-size:14px;line-height:1.7}
+.download-help li+li{margin-top:12px}
+.close .download-help p{font-size:13px;margin:14px 0 0;max-width:none;line-height:1.7}
+.download-help a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
+#download{scroll-margin-top:90px}
+@media(max-width:600px){.download-help{padding:16px}.close .hero-actions{flex-wrap:wrap}}

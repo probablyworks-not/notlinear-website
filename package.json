@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check lib/waitlist.mjs && node --check api/waitlist.js",
+    "check": "node --check server.mjs && node --check lib/waitlist.mjs && node --check api/waitlist.js && node --check lib/download-page.mjs && node --check scripts/download.js",
     "build": "node scripts/build.mjs",
-    "prestart": "npm run build"
+    "prestart": "npm run build",
+    "test": "node --test tests/*.test.mjs"
   },
   "engines": {
     "node": "22.x"
