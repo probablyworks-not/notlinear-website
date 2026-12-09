@@ -16,6 +16,8 @@ if (/<iframe\b/i.test(html)) throw new Error('Nested pages require explicit extr
 await rm('public', {recursive: true, force: true});
 await mkdir('public/assets', {recursive: true});
 await writeFile('public/assets/download.js', await readFile('scripts/download.js'));
+await writeFile('public/favicon.svg', await readFile('favicon.svg'));
+html = html.replace(/<link rel="icon"[^>]*>/, '<link rel="icon" type="image/svg+xml" href="/favicon.svg">');
 const extensions = {'application/javascript':'js', 'font/woff2':'woff2', 'font/woff':'woff', 'font/ttf':'ttf'};
 for (const [id, entry] of Object.entries(manifest)) {
   if (!/^[a-f0-9-]+$/.test(id) || !extensions[entry.mime]) throw new Error('Unsupported bundle asset');
