@@ -30,5 +30,7 @@ for (const [id, entry] of Object.entries(manifest)) {
 html = html.replace(/\s+integrity="[^"]*"/gi, '').replace(/\s+crossorigin="[^"]*"/gi, '');
 html = html.replace(/<script src="(\/assets\/[^\"]+)"/g, '<script defer src="$1"');
 if (html.includes('__bundler') || html.includes('Unpacking...')) throw new Error('Loader remains in output');
+html = html.replace('</head>', `<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>\n</head>`);
 await writeFile('public/index.html', html);
 console.log(`Built direct-render HTML (${Buffer.byteLength(html)} bytes) and ${Object.keys(manifest).length} static assets.`);
