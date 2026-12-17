@@ -1,0 +1,172 @@
+/* ============================================================================
+   notlinear — polish layer
+   ----------------------------------------------------------------------------
+   Loaded last, after the bundled template, responsive.css and canvas-features.
+   Direction: the page is paper; branch blue (--branch, the product's own fork
+   colour) is the only accent and appears only where something branches, opens
+   or is in progress. Motion rule: things arrive from where they came from —
+   up and in, never sideways, never scaled. 480ms on --ease-rise, 70ms stagger.
+
+   Motion review method: Unslop by Damir Sokolovsky, CC BY 4.0,
+   https://heydamir.design/unslop
+   ========================================================================== */
+
+:root {
+  --ease-rise: cubic-bezier(.22, .8, .3, 1);
+  --rise-dur: 480ms;
+  --rise-y: 14px;
+  --focus: var(--branch);                 /* 4.9:1 on the dark background */
+}
+
+/* #58A6FF is only 2.2:1 on the light paper, so the light theme focuses and
+   accents with the darker blue the product already ships for light text. */
+html[data-theme="light"] { --focus: var(--tx-blue); }
+
+/* --- 1. Scroll reveal ----------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--rise-y), 0);
+  transition:
+    opacity var(--rise-dur) var(--ease-rise),
+    transform var(--rise-dur) var(--ease-rise);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Once a group has landed, stop holding compositor layers for it. */
+[data-reveal].is-done { will-change: auto; transition: none; }
+
+/* --- 2. Headline word reveal ---------------------------------------------- */
+
+.rv-line {
+  display: block;
+  /* Let wrapped display text clear its line box at every viewport size. */
+  overflow: visible;
+}
+
+.rv-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 400ms var(--ease-rise), transform 400ms var(--ease-rise);
+  transition-delay: var(--word-delay, 0ms);
+}
+
+.rv-ready .rv-word { opacity: 1; transform: none; }
+
+/* --- 3. Nav: hairline + read progress ------------------------------------- */
+
+/* The template already toggles .scrolled on the nav; this only adds the
+   read-progress line, pinned to the top of the window above the nav. */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--focus);
+  pointer-events: none;
+}
+
+/* --- 4. Interactive states ------------------------------------------------ */
+
+.btn {
+  transition:
+    filter .12s var(--ease),
+    background .12s var(--ease),
+    border-color .12s var(--ease),
+    transform .12s var(--ease);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); filter: brightness(.96); }
+
+/* The page had no visible keyboard focus anywhere. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.ben {
+  transition:
+    border-color .22s var(--ease),
+    background .22s var(--ease);
+}
+.ben .vis {
+  transition: transform .28s var(--ease-rise), box-shadow .28s var(--ease);
+}
+@media (hover: hover) {
+  .ben:hover .vis { transform: translateY(-3px); }
+}
+
+/* The branch marks inside the cards are the one place the accent belongs. */
+.ben .mk.on { color: var(--branch); }
+
+/* --- 5. Rhythm ------------------------------------------------------------ */
+/* 120px top + 120px bottom stacked to a 240px void between every section. */
+
+.section + .section { padding-top: 84px; }
+.paths { padding-bottom: 88px; }
+.benefits { padding-bottom: 96px; }
+
+/* --- 6. Footer ------------------------------------------------------------ */
+/* The template shipped the footer with display:none on its contents, so the
+   page ended on a <details> with no close. */
+
+footer .wrap { display: block !important; }
+
+.ft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.ft-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-left: auto;
+}
+.ft a {
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color .15s var(--ease);
+}
+.ft a:hover { color: var(--text); }
+.ft-note {
+  margin: 20px 0 0;
+  max-width: 68ch;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-2);   /* --text-3 is 2.3:1 here; legal copy has to be read */
+}
+
+/* --- 7. Reduced motion ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rv-word { opacity: 1; transform: none; transition: none; }
+  .nav-progress { display: none; }
+  .btn:active { transform: none; }
+  .ben:hover .vis { transform: none; }
+}
+

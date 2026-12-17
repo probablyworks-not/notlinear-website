@@ -12,7 +12,15 @@ http.createServer(async (req, res) => {
     res.end(await readFile(html));
     return;
   }
-  if (req.method === 'GET' && /^\/assets\/(?:[a-f0-9-]+|download)\.(js|woff2|woff|ttf)$/.test(req.url)) {
+  if (req.method === 'GET' && /^\/media\/canvas-(overview|html|branches|nested)\.png$/.test(req.url)) {
+    try {
+      const bytes = await readFile(new URL('./public' + req.url, import.meta.url));
+      res.writeHead(200, {'Content-Type': 'image/png'});
+      res.end(bytes);
+    } catch { res.writeHead(404); res.end(); }
+    return;
+  }
+  if (req.method === 'GET' && /^\/assets\/(?:[a-f0-9-]+|download|canvas-gsap|canvas-features|polish)\.(js|woff2|woff|ttf)$/.test(req.url)) {
     try {
       const bytes = await readFile(new URL('./public' + req.url, import.meta.url));
       const ext = req.url.split('.').pop();
